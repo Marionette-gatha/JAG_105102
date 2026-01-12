@@ -1,0 +1,767 @@
+%% 
+%% Copyright 2007-2024 Elsevier Ltd
+%% 
+%% This file is part of the 'Elsarticle Bundle'.
+%% ---------------------------------------------
+%% 
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.3 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%% 
+%% The list of all files belonging to the 'Elsarticle Bundle' is
+%% given in the file `manifest.txt'.
+%% 
+%% Template article for Elsevier's document class `elsarticle'
+%% with harvard style bibliographic references
+
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+%% Use the option review to obtain double line spacing
+%% \documentclass[authoryear,preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times,authoryear]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn,authoryear]{elsarticle}
+%% \documentclass[final,3p,times,authoryear]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn,authoryear]{elsarticle}
+%% \documentclass[final,5p,times,authoryear]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn,authoryear]{elsarticle}
+
+%% For including figures, graphicx.sty has been loaded in
+%% elsarticle.cls. If you prefer to use the old commands
+%% please give \usepackage{epsfig}
+
+%% The amssymb package provides various useful mathematical symbols
+\usepackage{amssymb}
+%% The amsmath package provides various useful equation environments.
+\usepackage{amsmath}
+%% The amsthm package provides extended theorem environments
+%% \usepackage{amsthm}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{subfig}
+\usepackage{placeins}
+%% The lineno packages adds line numbers. Start line numbering with
+%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
+%% for the whole article with \linenumbers.
+%% \usepackage{lineno}
+%\usepackage{lineno}
+
+\journal{JAG}
+
+\begin{document}
+%\linenumbers
+%\linenumbers
+%\begin{linenumbers}
+\begin{frontmatter}
+%\begin{highlights}
+%	\item We propose the dual-branch ML framework with decoupled architectures that explicitly decouples the GNSS-R snow depth retrieval process into two distinct tasks: snow state detection (classification) and snow depth estimation (regression).  This architectural innovation effectively mitigates residual nonlinear errors caused by environmental factors and complex multipath effects, particularly during snow-free periods.
+%	\item We develop an adaptive quality control paradigm based on machine learning technology, which eliminates the need for manual quality control procedures and subjective parameter tuning, thereby enhancing the automation and robustness of the snow depth retrieval system.
+%	
+%	\item We design and implement three specific dual-branch ML framework with decoupled architectures (MLP-CNN, RF-RF, and SVM-SVR), each combining different machine learning architectures optimized for their respective classification and regression subtasks.  Systematic evaluation demonstrates that the snow state detection module effectively reduces estimation errors by 70-90\% during snow-free periods compared to direct regression approaches.
+%	
+%	\item We validate the proposed framework's versatility across diverse snow conditions, demonstrating excellent performance at both deep-snow (P350 station, RMSE = 5.41 cm) and moderate-snow (AB33 station, RMSE = 1.89 cm) environments within the PBO network.  The consistent superiority over traditional methods and direct regression baselines highlights the framework's strong generalization capability.
+%\end{highlights}
+
+
+
+
+\title{Dual-Branch Machine Learning Framework with Decoupled Architectures for Nonlinear Interference Mitigation in GNSS-R Snow Depth Estimation}
+
+\author[label1]{Zhihao Jiang}
+
+\author[label1]{Liang Li\corref{cor1}}
+%\ead{liliang@hrbeu.edu.cn}
+
+
+\author[label1]{ Xiuyun Shi}
+
+\author[label1]{ Weitianhua Ma}
+\author[label1]{ He Wang\corref{cor1}}
+%\ead{wang\_he@hrbeu.edu.cn}
+
+
+
+\cortext[cor1]{Corresponding author: Liang Li(liliang@hrbeu.edu.cn) and He Wang}
+
+
+
+\affiliation[label1]{organization={Harbin Engineering University},
+	addressline={145 Nantong Street},
+	city={Harbin},
+	postcode={150001},
+	state={Heilongjiang},
+	country={China}}
+
+%% Abstract
+\begin{abstract}
+
+Snow depth estimation using Global Navigation Satellite System-Reflectometry (GNSS-R) has emerged as a critical tool for monitoring global water environment dynamics.   However, traditional linear GNSS-R snow depth estimation methods are often constrained by residual nonlinear errors induced by environmental factors and complex multipath effects.   While recent studies have explored machine learning (ML) techniques like Support Vector Machines (SVM) and Random Forests (RF), their direct snow depth retrieval approaches are still susceptible to residual nonlinear errors during snow-free periods.   To address these limitations, we proposes the Dual-Branch ML framework with decoupled architectures for nonlinear interference mitigation in GNSS-R-derived snow depth estimation. The Multi-Layer Perceptron (MLP), SVM, RF are employed for efficient snow state detection, and the 1D Convolutional Neural Network (CNN), Support Vector Regression (SVR), RF then leverage the extracted features (frequency, amplitude, phase, and previous day's snow depth) to perform the precise regression task for snow depth estimation, respectively.   Experimental results demonstrate significant improvements: the proposed method achieves an average root mean square error (RMSE) of 5.41 cm for the P350 station and 1.89 cm for the AB33 station, with correlation coefficients of 0.995 and 0.999, respectively.   This approach not only effectively accounts for nonlinearities in GNSS-R snow depth estimation but also significantly enhances estimation accuracy, offering a robust and promising solution for global snow depth retrieval.
+
+\end{abstract}
+
+
+
+%%Research highlights
+
+
+%% Keywords
+\begin{keyword}
+GNSS-R, snow state, snow depth, machine learning, decoupled architectures.
+
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+
+Snow depth is a key indicator of snowpack, and monitoring its variations provides valuable insights into trends in snowmelt water resources \citep{josberger2002passive}. Snow depth monitoring is challenging due to the high spatial and temporal variability of snow, as well as the influence of environmental factors such as temperature, wind, and surface radiation \citep{erickson2005persistence}. Traditional snow depth measurement methods, including ultrasonic sensors, radar snow depth sensors, and manual scale observations, offer high accuracy but are costly and suffer from limited temporal and spatial resolution \citep{larson2016gps}. While optical and passive microwave satellite remote sensing can cover large areas, they are often hindered by environmental interference and low accuracy \citep{muhuri2021performance,armstrong2001recent}.
+
+Global Navigation Satellite Systems (GNSS) are widely recognized for their primary applications in navigation, positioning \citep{yang2024ocean}, and timing \citep{kruger1994global,gong2022gnss,teunissen2015review,jia2024single,li2016integrity}. GNSS Reflectometry (GNSS-R) has emerged as a valuable remote sensing data source for studying snow depth characteristics, leveraging reflected signals for environmental monitoring. Snow depth is achieved by analyzing the dominant frequencies of multipath signals in the signal-to-noise ratio (SNR) through spectral analysis. Martin-Neira et al. \citep{martin1993passive} demonstrated the potential of combining direct and reflected signals for ocean altimetry, while Bilich et al. \citep{bilicha2007mappingthegpsmultipath} established that the frequency in SNR time series correlates with the distance to the reflecting surface. Larson et al. \citep{larson2009can} were the first to validate GNSS-R snow depth retrieval, achieving an accuracy of approximately 10 cm. Subsequent studies by Larson et al. \citep{larson2016estimation} found that SNR data in the L2C band are particularly suitable for snow depth retrieval. With advancements in GNSS technology, multi-frequency and multi-mode GNSS-R snow depth retrieval methods have further expanded the field \citep{tabibi2017statistical}.
+
+
+Current GNSS-R snow depth estimation methods primarily focus on utilizing the frequency of SNR oscillations \citep{hu2022gnss,hu2023snow}, whose estimation accuracy is impacted with the residual signal obtained after removing the SNR trend. Traditional methods rely on manual quality control (QC) parameters such as the peak-to-noise ratio and the ratio of the central peak to side peaks to exclude low-quality signals, which need to be adjusted according to the signal type and station information. At station P351 in the Plate Boundary Observation (PBO) network, Hu et al. used a peak-to-noise ratio greater than 2 for variational mode decomposition \citep{hu2023snow} and greater than 3.5 for SNR-support vector regression (SVR) \citep{hu2024gnss} with GPS L1 signal. At station SG27, Zhang et al. applied a peak-to-noise ratio greater than 14.5 for snow-free periods and greater than 10.5 for snow-covered periods with a linear combination of phase measurements of GPS triple-frequency (L1, L2, and L5) signals \citep{zhang2020triple}. However, the manual QC measurement parameters that rely on a linear model related to frequency and snow depth \citep{zheng2023snow,zhang2023physical} do not have the ability to adaptively adjust, and antenna height introduce additional nonlinear errors due to measurement inaccuracies and terrain biases \citep{altuntas2022machine,hu2022svm,lomb1976least}.
+
+
+
+
+
+
+To overcome the limitations of linear models, machine learning (ML) techniques have been introduced. Studies have employed SVR \citep{hu2024gnss}, Random Forests (RF) \citep{altuntas2022machine} to model the nonlinear relationship between SNR features and snow depth. While these ML-based approaches have demonstrated superior performance over traditional linear models, they predominantly treat snow depth retrieval as a single regression task \citep{hu2024gnss,altuntas2022machine}.  These direct regression methods, albeit powerful, are still susceptible to residual nonlinear errors.This is particularly problematic during snow-free periods, where the GNSS-R signal characteristics are dominated not by snow cover, but by complex environmental and multipath effects. Consequently, these models often produce physically implausible fluctuations in estimated snow depth when no snow is present, undermining their reliability for automated, long-term monitoring.  To address this inherent limitation, we not only propose a novel hybrid framework but also include a rigorous replication of these state-of-the-art direct regression methods for a fair and comprehensive comparison of our dataset, e.g., convolutional neural network (CNN), RF, and SVR without a prior classification step. Specificly, we propose the Dual-Branch ML framework with decoupled architectures for nonlinear interference mitigation in GNSS-R-derived snow depth estimation. This approach explicitly decouples the problem into two tasks: snow state detection (a classification problem) and snow depth estimation (a regression problem). It leverages the strengths of the multi-layer perceptron (MLP), Support Vector Machines (SVM), RF for efficient snow state detection and the 1D CNN, SVR, RF for robust snow depth estimation, with adaptive QC. 
+
+To validate the feasibility of the proposed method, experiments were conducted using data from the P350 and AB33 stations of the PBO network. The paper is organized as follows: Section II introduces the principles of the traditional method and the proposed method. Section III outlines the experimental design of the Dual-Branch ML framework with decoupled architectures. Section IV presents the results and analysis for the P350 and AB33 stations. Finally, Section V provides the conclusion.
+
+
+\section{Snow Depth Estimation Method}
+\subsection{Traditional Method}
+The traditional method relies on GNSS signals and assumes a planar and level reflecting surface. Most ground stations receive two primary signals: the direct signal and the reflected signal, as illustrated in Figure \ref{fig_1}. $H$ is the antenna height. The SNR data are generated by the stable interference phenomenon between these two signals.
+The SNR data can be expressed as \citep{nievinski2014forward}:
+\begin{equation}
+	{\rm{SNR}} = P_n^{ - 1}({P_D} + {P_R} + 2\sqrt {{P_D}{P_R}} \cos \psi )
+\end{equation}
+where, $P_n^{ - 1}({P_D} + {P_R})$ is determined as the trend term, ${P_D}$ and ${P_R}$ are the direct power and the reflected power,  $\psi $ is the phase difference between the direct and reflected signals. The phase difference in the remaining multipath oscillation term will be used to extract the frequency for the GNSS-R snow depth estimation, expressed as \citep{larson2008using}:
+\begin{equation}
+	\psi  = \frac{{4\pi h}}{\lambda }\sin E
+\end{equation}
+where, $h$ is the height of antenna to reflected surface. $\lambda $ is the wavelength of the GNSS signal. $E$ is the elevation angle of the satellite. The geometric model can be seen in Figure \ref{fig_1}. The remaining multipath oscillation term $dSNR$ can be expressed as:
+\begin{equation}
+	dSNR = A\cos (\frac{{4\pi h}}{\lambda }\sin E + \varphi )
+\end{equation}
+where, $A$ is an average variable factor  $2P_n^{ - 1}\sqrt {{P_D}{P_R}} \cos \psi$ over the arc span. $\varphi $ is the initial phase of the multipath oscillation term. The polynomial fitting method can be used to predict the trend term of the SNR data \citep{cui2005noise,chen2024polynomial}. The SNR and its trend term are shown in Figure \ref{fig_2}. The Lomb-Scargle Periodogram (LSP) spectral is utilized to extract frequency $f$ from the remaining multipath oscillation term\citep{ruf1999lomb,zeichmeister2009generalised}. The frequency $f$ can be simplified with neglecting the phase term.
+\begin{figure}[!t]
+	\centering
+	\includegraphics[width=3.2in]{fig1}
+	\caption{Schematic diagram of GNSS-R Snow depth estimation technology.}
+	\label{fig_1}
+\end{figure}
+\begin{figure}[!t]
+	\centering
+	\includegraphics[width=3.2in]{fig2}
+	\caption{Raw SNR (black line), trend term fitting results (red line) and the dSNR (blue line).}
+	\label{fig_2}
+\end{figure}
+\begin{equation}
+	f = 2h/\lambda 
+\end{equation}
+\subsection{Dual-Branch ML Framework with Decoupled Architectures}
+
+The proposed dual-branch ML framework with decoupled architectures integrates two distinct components, each tailored to a specific sub-task within the snow depth retrieval pipeline: a classification model for snow state detection and a regression model for snow depth estimation. This design explicitly decouples the problem to mitigate nonlinear errors, particularly during snow-free periods, by first determining the surface state before performing depth estimation. In detial, the Dual-Branch ML framework with decoupled architectures are MLP-1D CNN , SVM-SVR, RF-RF. Each tailored to a specific sub-task within the snow depth retrieval pipeline,  the former of each is employed for snow state detection and the other is for snow depth estimation. The structure of the proposed method is illustrated in Figure \ref{fig_3}.
+
+\begin{figure*}[!t]
+	\centering
+	\includegraphics[width=4in]{fig3}
+	\caption{Structure of the dual-branch ML framework with decoupled architectures.}
+	\label{fig_3}
+\end{figure*}
+
+\subsubsection{MLP-CNN}
+
+The MLP is a type of feedforward neural network characterized by a layered architecture\citep{yegnanarayana1994artificial}, well-suited for the snow state classification task due to its computational efficiency and high performance on tabular data. The input feature vector for the MLP is ${X^{MLP}} = [{x_1}, {x_2}, {x_3}, {x_4}]$, representing the frequency, amplitude, and phase of the multipath oscillation term derived from a satellite arc, along with the snow depth from the previous day. 
+
+The network architecture consists of an input layer, two hidden layers, and an output layer, with full connections between successive layers. The output of the first hidden layer ${h_j}$ is computed as:
+\begin{equation}
+	{h_j} = {\rm{ReLU}}({X^{MLP}} \cdot {W_{ij}} + {b_j})
+\end{equation}
+where, ${W_{ij}}$ and ${b_j}$ are the weight matrix and bias vector for the first layer, and the Rectified Linear Unit (ReLU) is used as the activation function. The output of the second hidden layer ${h_k}$ is computed similarly:
+\begin{equation}
+	{h_k} = {\rm{ReLU}}({h_j} \cdot {W_{jk}} + {b_k})
+\end{equation}
+The final output layer utilizes the $softmax$ function to obtain the probability distribution over the two classes (snow-free and snow-cover):
+\begin{equation}
+	\hat{y_l} = {\rm{softmax}}({h_k} \cdot {W_{kl}} + {b_l}) 
+	= \frac{{\exp ({h_k} \cdot {W_{kl}} + {b_l})}}{{\sum_{l=1}^{N=2} \exp ({h_k} \cdot {W_{kl}} + {b_l}) }}
+\end{equation}
+The output $Y = [p_{\rm{snow-free}}, p_{\rm{snow-cover}}]$ represents the probability of the input data belonging to each class. A class is predicted based on the highest probability.
+
+For the regression task of snow depth estimation, we employ a 1D CNN architecture. 1D CNNs are particularly effective at learning local patterns and hierarchical features from sequential or structured input data \citep{kiranyaz20191}, making them ideal for processing the feature sets extracted from multiple satellite arcs over a day.
+
+The input to the CNN is a 2D matrix ${X^{CNN}}$ of dimensions $[n_{\rm{arcs}}, n_{\rm{features}}]$, where $n_{\rm{arcs}}$ is the number of usable satellite arcs in a day, and $n_{\rm{features}}$ is the number of features per arc. The feature vector for each arc includes the frequency, amplitude, phase, and the previous day's snow depth. 
+
+The core operation in a convolutional layer is:
+\begin{equation}
+	{h^k} = f({W^k} \ast {X^{CNN}} + {b^k})
+\end{equation}
+where $\ast$ denotes the 1D convolution operation, ${W^k}$ and ${b^k}$ are the learnable filters and biases of the $k$-th layer, and $f$ is the ReLU activation function. Multiple convolutional layers are stacked to extract features at different abstractions. The resulting feature maps are then flattened and passed through fully connected (FC) layers to ultimately produce a single scalar output: the predicted snow depth $\hat h$ for the current day.
+
+
+
+
+
+\subsubsection{SVM-SVR}
+SVM represents a class of powerful, non-probabilistic supervised learning models founded on the principles of statistical learning theory and structural risk minimization \citep{vapnik1999overview}. They are particularly well-suited for binary classification tasks, such as discriminating between snow-free and snow-covered ground states.
+
+The core objective of an SVM classifier is to find the optimal hyperplane that maximally separates the data points of different classes in a high-dimensional feature space. The input feature vector for the SVM is ${X^{SVM}} = [{x_1}, {x_2}, {x_3}, {x_4}]$, identical to the MLP input. For a linearly separable dataset, the optimal hyperplane is defined by:
+\begin{equation}
+	{W^T} \cdot X + b = 0
+\end{equation}
+where $W$ is the weight vector and $b$ is the bias term. The optimization problem is formulated as maximizing the margin $2 / ||W||$, which is equivalent to minimizing $||W||^2$ subject to the constraints:
+\begin{equation}
+	{y_i}({W^T} \cdot {X_i} + b) \ge 1, \quad \forall i
+\end{equation}
+where ${y_i} \in {-1, +1}$ is the class label.
+
+Kernel functions are employed to implicitly map the input features into a higher-dimensional space where linear separation is possible. The Radial Basis Function (RDF) kernel is a common choice, defined as:
+\begin{equation}
+	K({X_i}, {X_j}) = \exp (-\gamma ||{X_i} - {X_j}|{|^2})
+\end{equation}
+where $\gamma$ is a kernel coefficient. The classification decision function for a new sample $X$ is then given by:
+\begin{equation}
+	f(X) = {\mathop{\rm sgn}} \left( {\sum\limits_{i=1}^{N} {{\alpha _i}{y_i}K({X_i}, X) + b} } \right)
+\end{equation}
+where ${\alpha_i}$ are the Lagrange multipliers obtained from solving the dual optimization problem, and only the support vectors (samples with ${\alpha_i} > 0$) contribute to the final decision.
+
+For the regression task of snow depth estimation, we employ SVR. SVR applies the same principle of maximizing the margin but aims to find a function $f(X)$ that deviates from the true target values ${y_i}$ by no more than a predefined margin of tolerance $\epsilon$. The input matrix ${X^{SVR}}$ has $1\times 4$ dimensions $[n_{\rm{arcs}}, n_{\rm{features}}]$, with features including frequency, amplitude, phase, and prior snow depth.
+
+The $\epsilon$-insensitive loss function is used, and the optimization problem minimizes:
+\begin{equation}
+	\frac{1}{2}||W|{|^2} + C\sum\limits_{i=1}^{N} {({\xi_i} + \xi_i^)}
+\end{equation}
+subject to:
+\begin{equation}
+	{y_i} - ({W^T} \cdot \phi({X_i}) + b) \le \epsilon + {\xi_i} ({W^T} \cdot \phi({X_i}) + b) - {y_i} \le \epsilon + \xi_i^ {\xi_i}, \xi_i^* \ge 0
+\end{equation}
+where, $\phi(X)$ is the feature mapping function induced by the kernel, $C$ is a regularization parameter controlling the trade-off between the flatness of $f(X)$ and the amount of deviation tolerated, and ${\xi_i}, \xi_i^*$ are slack variables. The predicted snow depth $\hat h$ for a new sample is given by:
+\begin{equation}
+	\hat h = f(X) = {W^T} \cdot \phi(X) + b
+\end{equation}
+
+
+\subsubsection{RF-RF}
+
+RF is an ensemble learning method that operates by constructing a multitude of decision trees during training and outputting the mode of the classes (for classification) or the mean prediction (for regression) of the individual trees \citep{breiman2001random}, suitable for geoscientific tasks like snow state classification and depth estimation.
+
+For the classification task (RF-Classify), the model learns to predict the surface state from the same feature vector ${X^{RF}} = [{x_1}, {x_2}, {x_3}, {x_4}]$ used previously. Each tree in the forest is grown using a bootstrapped sample of the training data. At each node split, a random subset of features ${m_{\rm{try}}}$ is considered, a strategy that decorrelates the trees and enhances the ensemble's predictive robustness. The final class probability for a sample $X$ is determined by averaging the probabilistic predictions from all trees $T$:
+\begin{equation}
+	p(c|X) = \frac{1}{T}\sum\limits_{t=1}^{T} {{p_t}(c|X)}
+\end{equation}
+where ${p_t}(c|X)$ is the probability estimate from the $t$-th tree. The class with the highest average probability is chosen as the prediction.
+
+For the regression task (RF-Regress), the model predicts snow depth from the daily aggregated feature matrix ${X^{RF-reg}}$ of $1\times 4$ $[n_{\rm{arcs}}, n_{\rm{features}}]$. Each regression tree is built similarly to its classification counterpart. The prediction for a new sample is the average of the predictions from all individual trees:
+\begin{equation}
+	\hat h = \frac{1}{T}\sum\limits_{t=1}^{T} {{{\hat h}_t}(X)}
+\end{equation}
+where ${\hat h_t}(X)$ is the prediction of the $t$-th tree. 
+
+
+
+
+
+
+
+\section{EXPERIMENT DESIGN}
+The dual-branch ML framework with decoupled architectures is a comprehensive approach that mitigates the residual nonlinear errors induced by environmental factors and complex multipath effects, and replaces the manual QC with adaptive QC. The workflow is illustrated in algorithm 1. 
+
+\begin{algorithm}
+	\label{algorithm1}
+	\caption{Dual-Branch ML Framework with Decoupled Architectures for GNSS-R Snow Depth Estimation}
+	\begin{algorithmic}[1]
+		\REQUIRE Raw GNSS observation data: SNR, elevation, azimuth
+		\ENSURE Daily snow depth estimates
+		
+		\STATE \textbf{Step 1: Data Preprocessing}
+		\FOR{each satellite arc in daily observation data}
+		\STATE $SNR_{\text{arc}} \gets \text{extract\_SNR\_data}(satellite\_arc)$
+		\STATE $elevation_{\text{arc}} \gets \text{extract\_elevation\_data}(satellite\_arc)$
+		\STATE $azimuth_{\text{arc}} \gets \text{extract\_azimuth\_data}(satellite\_arc)$
+		
+		\STATE $trend \gets \text{LSF\_fitting}(SNR_{\text{arc}}, elevation_{\text{arc}})$
+		\STATE $dSNR \gets SNR_{\text{arc}} - trend$
+		
+		\STATE $f,P \gets \text{LSP\_spectral\_analysis}(dSNR, elevation_{\text{arc}})$
+		\STATE $\phi \gets \text{calculate\_phase}(dSNR,f,P)$
+		
+		\STATE $features_{\text{arc}} \gets [f, P, \phi, satellite\_id, azimuth_{\text{arc}}]$
+		\STATE Append $features_{\text{arc}}$ to $daily\_features$
+		\ENDFOR
+		
+		\FOR{each $feature\_set$ in $daily\_features$}
+		\STATE Append $h_{t-1}$ to $feature\_set$
+		\ENDFOR
+		
+		\STATE \textbf{Step 2: Snow State Detection}
+		\STATE $X_{\text{Snow State}} \gets \text{prepare\_input}(daily\_features)$
+		\STATE $P_{\text{snow}} \gets \text{model.predict}(X_{\text{Snow State}})$
+		\STATE $state \gets \arg\max(P_{\text{snow}})$
+		
+		\STATE \textbf{Step 3: Snow Depth Processing}
+		\IF{$state = \text{SNOW\_FREE}$}
+		\STATE $D_{\text{final}} \gets 0.0$ cm
+		\ELSE
+		\STATE $X_{\text{Snow Depth}} \gets \text{prepare\_input}(daily\_features)$
+		\STATE $D_{\text{raw}} \gets \text{model.predict}(X_{\text{Snow Depth}})$
+		
+		\STATE $dist \gets \text{calculate\_distribution}(D_{\text{raw}})$
+		\STATE $[a, b] \gets \text{find\_interval\_max\_probability}(dist)$
+		\STATE $D_{\text{valid}} \gets \text{filter\_predictions\_in\_interval}(D_{\text{raw}}, [a, b])$
+		\STATE $D_{\text{final}} \gets \text{mean}(D_{\text{valid}})$
+		\ENDIF
+		
+		\STATE \textbf{Step 4: Output and Update}
+		\RETURN $D_{\text{final}}$
+		\STATE $h_{t-1} \gets D_{\text{final}}$
+	\end{algorithmic}
+\end{algorithm}
+
+To ensure reproducibility and transparency, we provide a detailed description of our experimental setup.
+\textbf{Data Splitting:} Data from the year 2023 was used for training (80\%) and validation (20\%). The dataset from the year 2024 was held out as a completely unseen test set to evaluate the model's generalization performance. \textbf{Feature Engineering:} There are three parts: (1) The trend of the SNR data is first estimated by using Least square fitting (LSF)  \citep{aushev2014least}, and the dSNR data is derived from the original SNR data by removing its trend. (2) The frequency and amplitude ($P$) of the multipath oscillation term are extracted with LSP. The QC for P350 and AB33 and LSP parameters are listed in Table \ref{tab:table11}. (3) The phase estimation is conducted following the Hocke’s method \citep{hocke1998phase}.
+
+
+
+
+\begin{table}[!t]
+	\caption{QC for P350 and AB33\label{tab:table11}}
+	\centering
+	\begin{tabular}{lc}
+		\hline
+		Item & QC\\
+		\hline
+		Satellites  & GPS (02-32)\\
+		Elevation angle  & P350:5$^\circ$-20$^\circ$  \\
+		&AB33:5$^\circ$-35$^\circ$\\
+		%		\hline
+		Azimuth angle & 0$^\circ$-360$^\circ$ \\
+		Maximum height ($h_{max}$) & 5 \\
+		precision & 0.001\\
+		Peak powers & $>2V$\\
+		Maximum peak power/average power &  $>3.5$\\
+		Maximum peak power/sub-peak power & $>3$\\
+		
+		
+		
+		\hline
+	\end{tabular}
+\end{table}
+
+
+
+
+
+
+\textbf{Model Architectures and Hyperparameters:}
+\begin{itemize}
+	\item \textbf{MLP:} Input Layer (4 nodes) $\rightarrow$ FC Layer (64 units) + ReLU + Dropout (0.2) $\rightarrow$ FC Layer (32 units) + ReLU $\rightarrow$ Output Layer (2 units, Softmax).
+	\item \textbf{1D CNN:} Input ($n_{\rm{arcs}} \times n_{\rm{features}}$) $\rightarrow$ 1D Conv (64 filters, kernel size=3) + ReLU $\rightarrow$ MaxPooling1D (pool size=2) $\rightarrow$ 1D Conv (128 filters, kernel size=3) + ReLU $\rightarrow$ Flatten $\rightarrow$ FC Layer (64 units) + ReLU $\rightarrow$ FC Layer (32 units) + ReLU $\rightarrow$ Output Layer (1 unit, linear activation).
+	\item \textbf{SVM/SVR:} Both models utilized the RBF kernel. The hyperparameters, the regularization parameter $C$ and the kernel coefficient $\gamma$, were optimized via Bayesian optimization. A tolerance of $\epsilon = 0.1$ was used for SVR.
+	\item \textbf{RF (Classify/Regress):} The number of trees in the forest was set to 500. The number of features considered for splitting at each node (${m_{\rm{try}}}$) was set to the square root of the total number of features for classification and to one-third of the total features for regression, following common practice. Trees were grown until all leaves were pure or contained less than 2 samples.
+\end{itemize}
+
+MLP and CNN were implemented using PyTorch and trained using the Adam optimizer with a learning rate of 0.001, a batch size of 32, and early stopping based on validation loss. The MLP used Cross-Entropy loss, while the CNN used Mean Squared Error (MSE) loss.
+
+SVM, SVR and RF were implemented using Scikit-learn \citep{pedregosa2011scikit}. SVM/SVR were trained using the sequential minimal optimization (SMO) algorithm, and the RF models were trained using bootstrap aggregation and feature bagging.
+
+ Before snow state detection, outlier detection and exclusion will be implemented for frequency data. The upper and lower thresholds are set as follows:
+ \begin{equation}
+ 	\left\{ \begin{array}{l}
+ 		f_{threshold}^{upper} = {f_{snow}} + 1.57\\
+ 		f_{threshold}^{lower} = {f_{snow}} - 1.57
+ 	\end{array} \right.
+ \end{equation}
+ where, $f_{threshold}^{upper}$ and $f_{threshold}^{upper}$ are upper and lower thresholds. $f_{snow}$ is the frequency of the previous day's snow depth. $1.57$ is corresponds to a 30 cm error in snow depth. The final snow depth estimation result is computed as the mean of all predicted snow depth values within the interval of maximum probability. The performance of the propsoed method  is demonstrated using the RMSE and correlation coefficient, both of which are calculated between the final snow depth retrieval result and the actual snow depth.
+
+
+
+
+
+\section{RESULTS AND ANALYSIS}
+\subsection{Results for the P350 station}
+P350 station (43.53°N, 114.86°W; 2388.3 m elevation) collected GPS L1 band SNR data at 15-second intervals using a Trimble TRM29659.00 antenna with 2 m height. Snow depth data (0–185.4 cm) were obtained from the nearby Couch Summit SNOTEL station (43.52°N, 114.80°W; 2068.1 m elevation), located approximately 0.32 km away. Figure \ref{fig_4} shows the open surroundings of P350, suitable for snow depth estimation. Figure \ref{fig_5} presents the satellite sky view for  Day of Year (DOY) 5, 2024, where the red lines are the track of the GPS satellites.
+\begin{figure*}[!t]
+	\centering
+	\includegraphics[width=5in]{fig4}
+	\caption{(a) Environment around at P350 station. (b) Environment around at the Couch Summit station in SNOTEL network.}
+	\label{fig_4}
+\end{figure*}
+\begin{figure}[!t]
+	\centering
+	\includegraphics[width=3.2in]{fig5}
+	\caption{Sky view of the GPS satellites of DOY 5, 2024 at P350 station.}
+	\label{fig_5}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+
+
+
+The traditional snow depth estimation results for the P350 station, based on SNR data in 2023 and 2024, are shown in Figure \ref{fig_6} and \ref{fig_7}. The root mean square error (RMSE) and correlation coefficient for the traditional method were 16.96 cm and 0.905, respectively, indicating the consistency between the results of traditional method and the actual snow depth. However, some estimation results exhibit errors exceeding 100 cm in the snow-cover periods, and the traditional method inevitably generates meaningless inversion results in the snow-free periods.
+
+
+
+
+\begin{figure}[!t]
+	\centering
+	\includegraphics[width=3.2in]{fig6}
+	\caption{Results of P350 station in 2023 and 2024 based on the traditional method.}
+	\label{fig_6}
+\end{figure}
+
+\begin{figure}[!t]
+	\centering
+	\includegraphics[width=3.2in]{fig7}
+	\caption{Errors distribution at P350 station in 2023 and 2024 based on the traditional method.}
+	\label{fig_7}
+\end{figure}
+
+The dual-branch ML framework with decoupled architectures for GNSS-R snow depth estimation method focuses on daily mean snow depth. The snow state detection algorithm was first employed to classify the reflective surface as snow-free or snow-covered. We compared the MLP-based snow state detection against other machine learning models (SVM , RF) trained and tested on the same data \citep{hu2022svm}. As listed in Table \ref{tab:table1}, the MLP-based snow state detection shared the similar accuracy to the RF and SVM, providing an accuracy higher than 99\%. The daily detection results are shown in Figure \ref{fig_8}, where 0 means the snow-free state and 1 means the snow-cover state. It can be seen that, only three days are misclassified due to transitions between snow-covered and snow-free states. Figure \ref{fig_8}(d) shows that when new snow forms, the frequency distribution does not change significantly. Figure \ref{fig_8}(b),(c) shows that the snow state detection is affected by the quality of received data.
+
+\begin{table}[!t]
+	\caption{Snow state detecion accuracy for P350\label{tab:table1}}
+	\centering
+	\begin{tabular}{lc}
+		\hline
+		Methods & Accuracy/\% \\
+		\hline
+		SVM  & 99.60 \\
+		%		\hline
+		RF & 99.66 \\
+		MLP & 99.72 \\
+		\hline
+	\end{tabular}
+\end{table}
+\begin{figure}[!t]
+	\centering
+	\includegraphics[width=5.3in]{fig8}
+	\caption{(a) Snow state detection of AB33 station in 2023 and 2024 based on the MLP method.(b), (c) and (d) Frequency data collected on the day of the prediction error.}
+	\label{fig_8}
+\end{figure}
+\begin{figure*}[!t]
+	\centering
+	\includegraphics[width=4.5in]{fig9}
+	\caption{Results of P350 station in 2023 and 2024 based on the proposed method.}
+	\label{fig_9}
+\end{figure*}
+
+For snow-covered periods, the snow depth estimation methods of the dual-branch ML framework with decoupled architectures were applied,  using the SNR data from 31 GPS satellites recorded by P350 station. The estimation results and error metrics are presented in Figure \ref{fig_9}, with all results passing the post-processing checksum. 
+
+
+The performance of all methods is summarized in Table \ref{tab:table2}. The RMSE of the MLP-CNN method was 5.41 cm, i.e., a reduction of 69.69\% compared with the traditional method. Moreover, the correlation coefficient is improved up to 0.995, which is significantly better than the traditional method. The RF-RF and SVM-SVR method were trained and tested on the same dataset. Compared with the traditional method, the RF-RF and SVM-SVR method reduced the RMSE by 25.83\% and 25.59\%, respectively.
+
+
+
+
+Compared to Figure \ref{fig_6}, the error values of all dual-branch ML framework with decoupled architectures converge to 0 cm in snow-free periods. The MLP-CNN can decrease the absolute value of the maximum error value from 147.32 cm to 34.29 cm, indicating high precision and reliability. These results confirm that the dual-branch ML framework with decoupled architectures for GNSS-R snow depth estimation effectively detects and mitigates nonlinear interference caused by environmental and multipath effects.
+
+
+
+\begin{table}[!t]
+	\caption{Snow depth estimation accuracy for P350\label{tab:table2}}
+	\centering
+	\begin{tabular}{lcc}
+		\hline
+		Methods & RMSE/cm & Correlation Coefficient \\
+		\hline
+		Traditional  & 16.96 & 0.905 \\
+		%		\hline
+		MLP-CNN & 5.41 & 0.995 \\
+		RF-RF & 12.58 & 0.973 \\
+		SVM-SVR & 12.62 & 0.972 \\
+		\hline
+	\end{tabular}
+\end{table}
+\FloatBarrier
+
+
+
+
+
+
+
+
+
+\subsection{Results for the AB33 station}
+
+The AB33 station (67.25101°N, 150.17254°W; 334.761 m elevation) in Coldfoot, Alaska, recorded GPS L1 band SNR data at 15-second intervals using a Trimble TRM29659.00 antenna mounted at 2 m height. Data collected from 2023 to 2024 correspond to a snow depth range of 0–88.9 cm, measured at the nearby Coldfoot SNOTEL station (67.25°N, 150.18°W; 326.136 m elevation), located approximately 0.836 km away. Figure \ref{fig_10} illustrates the open surroundings of AB33, which are suitable for snow depth estimation experiments. The satellite sky view for Day of Year (DOY) 7, 2024, is shown in Figure \ref{fig_11}, where the red lines are the track of the GPS satellites.
+
+
+\begin{figure*}[!t]
+	\centering
+	\includegraphics[width=5in]{fig10}
+	\caption{(a) Environment around at AB33 station (b) Environment around at the Coldfoot station in SNOTEL network.}
+	\label{fig_10}
+\end{figure*}
+\begin{figure}[!t]
+	\centering
+	\includegraphics[width=3.2in]{fig11}
+	\caption{Sky view of the GPS satellites of DOY 5, 2024 at AB33 station.}
+	\label{fig_11}
+\end{figure}
+
+The traditional snow depth estimation results for AB33 station, based on SNR data in 2023 and 2024, are shown in Figure \ref{fig_12} and \ref{fig_13}. The RMSE and correlation coefficient for the traditional method were 13.46 cm and 0.888, respectively, indicating the consistency between the results of traditional method and the actual snow depth. However, the traditional method cannot handle the nonlinear interference from environmental and multipath effects, which leads to some estimation results with errors exceeding 100 cm. Meanwhile, the traditional method cannot avoid conducting meaningless snow depth estimation in the snow-free periods.
+
+
+
+
+
+
+\begin{figure}[!t]
+	\centering
+	\includegraphics[width=3.2in]{fig12}
+	\caption{Results of AB33 station in 2023 and 2024 based on the traditional method.}
+	\label{fig_12}
+\end{figure}
+\begin{figure}[!t]
+	\centering
+	\includegraphics[width=3.2in]{fig13}
+	\caption{Errors distribution at AB33 station in 2023 and 2024 based on the traditional method.}
+	\label{fig_13}
+\end{figure}
+
+
+To assess the feasibility of the proposed method, the SNR data from 31 GPS satellites recorded by the AB33 station are utilized in the experiment.
+ The snow state detection results of this method are presented in Table \ref{tab:table3}. The MLP-based snow state detection method achieves an accuracy of 99.58\%, which is comparable with the accuracy of the SVM and RF. As shown in Figure \ref{fig_14}, only three days were incorrectly classified in the snow state detection, primarily because three days are in a transitional period between fresh snow and snow-free. There is no significant change of the frequency distribution when the fresh snow forms. 
+Although the changes of the frequency distribution are shown in  Figure \ref{fig_14}(c), (d), the snow state detection failure was attributed to poor data quality.
+ 
+
+
+\begin{table}[!t]
+	\caption{Snow state detecion accuracy for AB33\label{tab:table3}}
+	\centering
+	\begin{tabular}{lc}
+		\hline
+		Methods & Accuracy/\% \\
+		\hline
+		SVM  & 99.48 \\
+		%		\hline
+		RF & 99.83 \\
+		MLP & 99.58 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+	\centering
+	\includegraphics[width=5.3in]{fig14}
+	\caption{ (a) Snow state detection of the AB33 station in 2023 and 2024 based on the MLP method.(b),(c) and (d) Frequency data collected on the day of the prediction error.}
+	\label{fig_14}
+\end{figure}
+
+With the snow-free data obtained from the snow state detection of the proposed method, the outcomes of the GNSS-R snow depth estimation based on the dual-branch ML framework with decoupled architectures are presented in Table \ref{tab:table4} and Figure \ref{fig_15}.
+
+\begin{table}[!t]
+	\caption{Snow depth estimation accuracy for AB33\label{tab:table4}}
+	\centering
+	\begin{tabular}{lcc}
+		\hline
+		Methods & RMSE/cm & Correlation Coefficient \\
+		\hline
+		Traditional  & 13.46 & 0.888 \\
+		%		\hline
+		MLP-CNN & 4.96 & 0.984 \\
+		RF-RF & 4.18 & 0.996 \\
+		SVM-SVR & 1.89 & 0.999 \\
+		\hline
+	\end{tabular}
+\end{table}
+\begin{figure*}[!t]
+	\centering
+	\includegraphics[width=4.5in]{fig15}
+	\caption{Results of AB33 station in 2023 and 2024 based on the proposed method.}
+	\label{fig_15}
+\end{figure*}
+
+
+
+
+In Table \ref{tab:table4}, the MLP-CNN and RF-RF methods both reduced the RMSE more than 63.15\% compared to the traditional method. The RMSE of the SVM-SVR method was 1.89 cm, i.e., a reduction of 85.96\% compared with the traditional method. Moreover, the correlation coefficient was improved up to 0.999, which is significantly better than the traditional method. As shown in 
+Figure \ref{fig_15}, the daily snow depth estimation results for 2023 and 2024 align well with the actual snow depths, with errors primarily concentrated in the 0–5 cm range. These results confirm that the proposed methods effectively detects and mitigates nonlinear interference caused by environmental and multipath effects without requiring additional manual QC. The method aligns with the natural patterns of snow accumulation, where changes are expected to be continuous, and provides a robust solution for accurate snow depth retrieval.
+
+
+
+Although the GNSS-R snow depth estimation based on the dual-branch ML framework with decoupled architectures provide a high accuracy snow state accuracy to avoid the nonlinear interference caused by environmental and multipath effects, it is still affected by nonlinear interference when the snowfall is small. The Error value increases during the periods of alternation between snow-free and snow-cover. 
+
+
+
+\FloatBarrier
+
+
+
+
+\subsection{Discussion}
+The divergent performance of the GNSS-R snow depth estimation based on the dual-branch ML framework with decoupled architectures at the two stations can be attributed to the interplay between data characteristics and model inductive biases.
+
+At P350, which experiences deep snowpack and consequently more complex signal interactions, the MLP-CNN framework excelled.   The 1D CNN component is particularly adept at learning hierarchical patterns from the sequential data of multiple satellite arcs per day.   Its ability to automatically extract features from the raw input matrix (frequency, amplitude, phase, azimuth, etc.) allows it to capture the intricate, non-linear relationships that govern signal reflection under extreme and varying snow conditions.
+
+In contrast, at AB33 with its more moderate snow depths, the SVM-SVR model achieved remarkable accuracy.   We hypothesize that the underlying relationship between the input features and snow depth at this site is potentially simpler and more amenable to the principle of structural risk minimization that SVMs embody.   SVR's strength in finding a globally optimal regression function in a high-dimensional feature space likely led to its superior generalization on this specific dataset, which may be closer to being linearly separable in the kernel-induced feature space.
+
+We trained Direct-CNN, Direct-RF and Direct-SVR models to quantitatively evaluate the contribution of the snow state detection module. The results are listed in Table \ref{tab:table5} and shown in Figure \ref{fig_16} and \ref{fig_17}. The Direct-CNN snow depth estimation method achieved the lowest RMSE value of 12.45 cm, the methods based on the Direct-CNN, Direct-RF, Direct-SVR achieved a reduction of 10.82\%, 3.16\% and 3.08\% compared to traditional methods, and the correlation coefficient increased to 0.96. for the AB33 station, the Direct-SVR snow depth estimation method achieved the lowest RMSE value of 1.89 cm, the methods based on Direct-RF, Direct-SVR achieved a reduction of over 66.12\% and 85.67\% compared to traditional methods, and the correlation coefficient increased to 0.93. These results demonstrated that the machine learning method can effectively mitigate nonlinear interference caused by environmental and multipath effects. Compared the results in Table \ref{tab:table2}, the RMSE value of Direct-CNN method was reduced by 7.04 cm compared to the MLP-CNN method. The Direct-RF method shared the similar RMSE value with the RF-RF method, and the Direct-SVR method shows a same trend. The Direct-SVR method achieved a reduction of RMSE by 0.04 cm compared the SVM-SVR results in Table \ref{tab:table4}, and the reduction of the Direct-CNN was the largest. These results demonstrate that the dual-branch ML framework with decoupled architectures for GNSS-R snow depth estimation method can effectively improve the estimation accuracy.
+
+\begin{table}[!t]
+	\caption{Direct snow depth estimation accuracy of methods\label{tab:table5}}
+	\centering
+	\begin{tabular}{cccc}
+		\hline
+		Station & Methods & RMSE/cm & Correlation Coefficient \\
+		\hline
+		P350 & Traditional & 13.96 & 0.905 \\
+		%		\hline
+		& CNN & 12.45 & 0.991 \\
+		& RF & 13.52 & 0.969 \\
+		& SVR & 13.53 & 0.969 \\
+		%		\hline
+		AB33 & Traditional & 13.46 & 0.888 \\
+		%		\hline
+		& CNN & 13.39 & 0.931 \\
+		& RF & 4.56 & 0.991 \\
+		& SVR & 1.93 & 0.991 \\
+		\hline
+	\end{tabular}
+\end{table}
+\begin{figure*}[!t]
+	\centering
+	\includegraphics[width=4.5in]{fig16}
+	\caption{Direct snow depth estimation of P350 station in 2023 and 2024 based on the proposed method.}
+	\label{fig_16}
+\end{figure*}
+\begin{figure*}[!t]
+	\centering
+	\includegraphics[width=4.5in]{fig17}
+	\caption{Direct snow depth estimation of AB33 station in 2023 and 2024 based on the proposed method.}
+	\label{fig_17}
+\end{figure*}
+
+In Table \ref{tab:table6}, we analyzed the estimation results from two snow-free periods to further illustrate the contribution of the snow state detection module. During the snow-free periods, the direct regression models exhibited high variance and nonsensical fluctuations. As shown in  Figure \ref{fig_18} and  \ref{fig_19}. Despite zero true snow depth, the Direct-CNN achieved a RMSE of 11.87 cm at AB33 station and a RMSE of 13.12 cm at P350 station. These errors are purely the direct  model's misinterpretation of environmental noise. The proposed methods, by correctly classifying these days, forced the snow depth output to zero, reducing the snow-free period RMSE to nearly zero and thus accounting for the majority of the overall accuracy improvement. These results confirm that it does not necessarily improve estimation under deep, stable snow conditions where regression models already excel, but it provides critical immunity against catastrophic errors during the snow-free periods, which are the most challenging phases for traditional and direct ML methods alike.
+
+
+\begin{table}[!t]
+	\caption{Snow depth estimation accuracy for snow-free periods\label{tab:table6}}
+	\centering
+	\begin{tabular}{cccccc}
+		\hline
+		
+		Station & Methods & RMSE/cm &Station & Methods & RMSE/cm\\
+		\hline
+		P350 & Traditional & 13.12  &	AB33 & Traditional & 11.87 \\
+		%		\hline
+		%		\hline
+		&MLP-CNN & 1.05 &&MLP-CNN & 1.86  \\
+		&RF-RF & 3.35  &&RF-RF & 1.44  \\
+		&SVM-SVR & 5.00 &&SVM-SVR & 0.35 \\
+		& Direct-CNN & 17.91  && Direct-CNN & 19.82  \\
+		& Direct-RF & 7.67 &&Direct-RF & 2.86 \\ 
+		& Direct-SVR & 7.54  && Direct-SVR & 0.63  \\
+		%		\hline
+		\hline
+	\end{tabular}
+\end{table}
+\begin{figure*}[!t]
+	\centering
+	\includegraphics[width=5.5in]{fig18}
+	\caption{Snow depth estimation at P350 station around the snow-free periods. (a) Snow depth estimation in 2023 the snow-free periods, (b) Snow depth estimation in 2024 the snow-free periods}
+	\label{fig_18}
+\end{figure*}
+
+\begin{figure*}[!t]
+	\centering
+	\includegraphics[width=5.5in]{fig19}
+	\caption{Snow depth estimation at AB33 station around the snow-free periods. (a) Snow depth estimation in 2023 the snow-free periods, (b)Snow depth estimation in 2024 the snow-free periods}
+	\label{fig_19}
+\end{figure*}
+
+
+
+
+
+Despite the overall high accuracy, residual errors persist, primarily highlighting scenarios where the GNSS-R signal physics becomes inherently ambiguous or is altered by factors beyond snow depth alone. Figure \ref{fig_18} and  \ref{fig_19} show the snow inversion results including the fresh snow, snow-free and surface thaw periods. The upper parts of Figure \ref{fig_18} and  \ref{fig_19} are the related precipitation accumulation (PA), snow water equivalent (SWE) and temperature and the lower parts are snow inversion errors of the methods. The interruption event in Figure \ref{fig_19} is attributed to no GPS signal received by AB33 from May 24 to June 1, 2024.
+In snow-free periods, the snow water equivalent (SWE) is 0 cm, but the snow inversion result is not 0. This means that the estimation result is influenced by other factors.
+
+During the surface thaw periods, Precipitation Accumulation (PA) is over 15 cm, which will deposit a layer of water on top of or within the snowpack, mimicking the reflective properties of a snow surface and leading to confusion in both the classification and regression steps. The Temperature was also above $0 \,^{\circ}\mathrm{C}$, the presence of liquid water dramatically alters the dielectric properties of the snowpack, creating a scattering environment that deviates significantly from the conditions on which the model was trained.
+
+
+During the fresh snow  periods, the appearance of rain and the temperature dropping below $0 \,^{\circ}\mathrm{C}$, causing Icing and crust formation. The formation of surface ice crusts, which have radically different reflective properties than snow, presents a challenging edge case that is difficult for any model to interpret correctly without additional contextual data.
+\FloatBarrier
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{CONCLUSION}
+
+In this study, we introduced a dual-branch ML framework with decoupled architectures for GNSS-R snow depth estimation that addresses the long-standing challenge of residual errors during snow-free periods.    By decoupling the retrieval process into snow state classification and snow depth regression, our method provides an adaptive and automated alternative to manual quality control.    The extensive experiments conducted at P350 (deep snow) and AB33 (moderate snow) stations unequivocally demonstrated the effectiveness of our approach.    The proposed methods—especially MLP-CNN for complex deep-snow scenarios and SVM-SVR for moderate conditions—significantly outperformed both traditional linear methods and their direct regression counterparts, achieving high accuracy with RMSE values as low as 1.89 cm.
+
+The critical role of the snow state detection module was quantitatively proven through ablation studies, which showed that it is the key to suppressing nonsensical predictions when no snow is present, thereby accounting for the majority of the overall accuracy gain.    While residual errors during rapid transition periods with mixed precipitation indicate the influence of fundamental signal physics limitations, the proposed framework represents a substantial leap forward.    This work establishes a robust, accurate, and fully automated pipeline for operational snow depth monitoring using GNSS-R.    Future work will focus on integrating multi-constellation GNSS signals and incorporating meteorological data to further enhance model resilience and physical interpretability under all conditions.
+
+\section*{Funding }
+This research was jointly funded by the National Key 
+Research and Development Program (No. 2021YFB3901300), 
+the National Natural Science Foundation of China (No. 
+62373117, 62403158)  
+
+\section*{CRediT authorship contribution statement }
+Zhihao Jiang: Writing – original draft, Visualization, 
+Validation, Software, Methodology, Investigation, Formal 
+analysis, Data curation, Conceptualization. Liang Li: Writing – review \& editing, Supervision, Project administration, 
+Funding acquisition, Formal analysis. Xiuyun Shi: Writing – review \& editing, Supervision, Formal analysis. Weitianhua Ma: Writing – review \& editing, Visualization, Data curation 
+Investigation, Conceptualization. He Wang:  Writing – review \& editing,Data curation 
+Investigation, Conceptualization.
+
+\section*{Declaration of competing interest }
+The authors declare that they have no known competing 
+financial interests or personal relationships that could have 
+appeared to influence the work reported in this paper. 
+
+
+
+
+
+\section*{Acknowledgments}
+The authors would also like to thank the PBO Observation Program of the United States for providing the GNSS data of P350 and AB33 stations, and the SNOTEL network for providing in-situ snow depth data for comparison analysis.
+
+%% The Appendices part is started with the command \appendix;
+%% appendix sections are then done as normal sections
+
+
+
+
+%% If you have bib database file and want bibtex to generate the
+%% bibitems, please use
+%%
+\bibliographystyle{elsarticle-harv} 
+\bibliography{references1}
+
+%\end{linenumbers}
+\end{document}
+
+\endinput
+%%
+%% End of file `elsarticle-template-harv.tex'.
+
+
